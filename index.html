@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking System — Quick Setup Form</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        whatsapp: {
+                            500: '#25D366',
+                            600: '#1ebe5d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased pb-32 selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Simple Top Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i data-lucide="car" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-slate-900 text-base sm:text-xl leading-tight">
+                        Parking System — Quick Setup Form
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Answer a few simple questions so we can set up your parking system.
+                    </p>
+                </div>
+            </div>
+            <button type="button" id="resetFormBtn" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors flex items-center gap-1.5 shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Clear</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Form Container -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+        <!-- Friendly Validation Alert (Hidden by default) -->
+        <div id="validationBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 flex items-start gap-3 shadow-sm">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
+            <div class="flex-1 text-sm">
+                <p class="font-bold text-rose-900">One quick thing needed</p>
+                <p id="validationMessage" class="text-rose-700 mt-0.5">Please enter your name to send the form.</p>
+            </div>
+            <button type="button" id="closeValidationBtn" class="text-rose-500 hover:text-rose-700 p-1 rounded-lg">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <form id="parkingSetupForm" class="space-y-6" novalidate>
+
+            <!-- SECTION 1: Basic Event / Venue Info -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Basic Event / Venue Info</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Tell us a little bit about your event or parking lot.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="clientName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Your Name <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="clientName" required placeholder="e.g. Ahmed / Suresh"
+                            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    </div>
+
+                    <div>
+                        <label for="eventName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Company or Event Name
+                        </label>
+                        <input type="text" id="eventName" placeholder="e.g. City Convention / Grand Wedding"
+                            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="clientPhone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Your Phone Number <span class="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <input type="tel" id="clientPhone" placeholder="e.g. +91 98765 43210"
+                        class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">
+                        How often will this parking run?
+                    </label>
+                    <div id="scheduleGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" data-value="One-Day Event" class="schedule-btn p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-brand-800 font-bold text-sm text-center transition-all">
+                            One-Day Event
+                        </button>
+                        <button type="button" data-value="Multi-Day Event" class="schedule-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-brand-400 text-center transition-all">
+                            Multi-Day Event
+                        </button>
+                        <button type="button" data-value="Daily / Regular Parking" class="schedule-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-brand-400 text-center transition-all">
+                            Daily / Regular Parking
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Parking Capacity & Numbers -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Parking Capacity & Numbers</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Helps us track total cars, issued passes, and live spaces left.</p>
+                    </div>
+                </div>
+
+                <!-- Total Parking Capacity -->
+                <div>
+                    <label for="totalCapacity" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Total Parking Capacity (How many cars can park in total?)
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <input type="number" id="totalCapacity" min="1" value="100" placeholder="Enter number of car spaces"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">CARS</span>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" data-cap="50" class="cap-preset px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50 hover:border-brand-400 text-sm font-bold text-slate-700 transition-colors">50</button>
+                            <button type="button" data-cap="100" class="cap-preset px-3.5 py-3 rounded-xl border border-brand-600 bg-brand-50 text-sm font-bold text-brand-700 transition-colors">100</button>
+                            <button type="button" data-cap="250" class="cap-preset px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50 hover:border-brand-400 text-sm font-bold text-slate-700 transition-colors">250</button>
+                            <button type="button" data-cap="500" class="cap-preset px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50 hover:border-brand-400 text-sm font-bold text-slate-700 transition-colors">500</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How many passes/codes expected -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="expectedPasses" class="block text-sm font-semibold text-slate-800">
+                            How many passes / codes do you expect to issue?
+                        </label>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <input type="number" id="expectedPasses" min="1" placeholder="e.g. 100"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-base font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 disabled:bg-slate-100 disabled:text-slate-500">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">PASSES</span>
+                        </div>
+                        <button type="button" id="sameAsCapBtn" class="px-4 py-3.5 rounded-xl border-2 border-brand-600 bg-brand-50 text-brand-700 font-bold text-sm flex items-center justify-center gap-2 transition-all shrink-0">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Same as total capacity</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Separate Zones? -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">
+                        Do you have different parking zones?
+                    </label>
+                    <div id="zonesGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" data-value="Single Parking Area" class="zone-btn p-4 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-left transition-all flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="square-parking" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-900 text-sm">Single Parking Area</span>
+                                <span class="block text-xs text-slate-500">All cars park in one main lot</span>
+                            </div>
+                        </button>
+
+                        <button type="button" data-value="Separate VIP & Regular Areas" class="zone-btn p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-left transition-all flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="crown" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-900 text-sm">Separate VIP & Regular Areas</span>
+                                <span class="block text-xs text-slate-500">Different sections (e.g., VIP, Guest, Staff)</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Specific Slot Number vs Any Available Space -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">
+                        How should cars park once inside?
+                    </label>
+                    <div id="slotModeGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <button type="button" data-value="Specific Slot Number (e.g. Slot 15)" class="slot-mode-btn p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/60 text-left transition-all flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold tracking-wide">SLOT A-15</span>
+                                <i data-lucide="check-circle-2" class="slot-check w-5 h-5 text-brand-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Specific Slot Number (e.g. Slot 15)</h3>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Each user gets an exact bay number reserved in advance.</p>
+                            </div>
+                        </button>
+
+                        <button type="button" data-value="Any Available Space (First-Come)" class="slot-mode-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-400 text-left transition-all flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold tracking-wide">OPEN LOT</span>
+                                <i data-lucide="circle" class="slot-check w-5 h-5 text-slate-300"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Any Available Space (First-Come)</h3>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Pre-booked cars can park in any empty spot inside.</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: How Pre-Booking & Codes Should Work -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">How Pre-Booking & Codes Should Work</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Choose how guests receive their pass and enter the venue.</p>
+                    </div>
+                </div>
+
+                <!-- How will users get their parking code? -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">
+                        How will users get their parking code? <span class="text-slate-400 font-normal">(Tap one or more)</span>
+                    </label>
+                    <div id="deliveryGroup" class="grid grid-cols-2 gap-2.5">
+                        <button type="button" data-value="WhatsApp Message" class="delivery-btn p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-brand-900 font-bold text-sm flex items-center gap-2.5 transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-whatsapp-600 shrink-0"></i>
+                            <span>WhatsApp Message</span>
+                        </button>
+                        <button type="button" data-value="SMS" class="delivery-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-slate-700 font-semibold text-sm flex items-center gap-2.5 transition-all">
+                            <i data-lucide="smartphone" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                            <span>SMS</span>
+                        </button>
+                        <button type="button" data-value="Email" class="delivery-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-slate-700 font-semibold text-sm flex items-center gap-2.5 transition-all">
+                            <i data-lucide="mail" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                            <span>Email</span>
+                        </button>
+                        <button type="button" data-value="Printed / PDF Pass" class="delivery-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-slate-700 font-semibold text-sm flex items-center gap-2.5 transition-all">
+                            <i data-lucide="printer" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                            <span>Printed / PDF Pass</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Type of entry code preferred -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">
+                        Type of entry code preferred
+                    </label>
+                    <div id="codeTypeGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" data-value="QR Code (Scan with phone camera)" class="code-type-btn p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-left transition-all">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i data-lucide="qr-code" class="w-4 h-4 text-brand-600"></i>
+                                <span class="font-bold text-slate-900 text-sm">QR Code</span>
+                            </div>
+                            <span class="block text-xs text-slate-600">Scan with phone camera</span>
+                        </button>
+
+                        <button type="button" data-value="Simple PIN / Pass Number" class="code-type-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-left transition-all">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i data-lucide="hash" class="w-4 h-4 text-slate-500"></i>
+                                <span class="font-bold text-slate-900 text-sm">Simple PIN / Pass #</span>
+                            </div>
+                            <span class="block text-xs text-slate-600">e.g. 4-digit code like 4821</span>
+                        </button>
+
+                        <button type="button" data-value="Car Plate Number" class="code-type-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-left transition-all">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i data-lucide="car-front" class="w-4 h-4 text-slate-500"></i>
+                                <span class="font-bold text-slate-900 text-sm">Car Plate Number</span>
+                            </div>
+                            <span class="block text-xs text-slate-600">Check vehicle number plate</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Who enters pre-booked car details? -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">
+                        Who enters the pre-booked car details?
+                    </label>
+                    <div id="bookingSourceGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" data-value="Admin uploads/adds list" class="source-btn p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-brand-900 font-bold text-sm text-center transition-all">
+                            Admin uploads / adds list
+                        </button>
+                        <button type="button" data-value="Users fill a booking form themselves" class="source-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-slate-700 font-semibold text-sm text-center transition-all">
+                            Users fill a booking form
+                        </button>
+                        <button type="button" data-value="Both (Admin + User Form)" class="source-btn p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-slate-700 font-semibold text-sm text-center transition-all">
+                            Both
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Gate Checking & Live Tracking -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Gate Checking & Live Tracking</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">What your security guard or parking authority needs at the gate.</p>
+                    </div>
+                </div>
+
+                <!-- Guard Tasks Checkboxes -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2.5">
+                        At the gate, what does the security guard need to do?
+                    </label>
+                    <div class="space-y-2.5">
+                        <label class="guard-task-label flex items-start gap-3.5 p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50/40 cursor-pointer transition-all">
+                            <input type="checkbox" value="Scan QR / Check code to allow entry" checked class="guard-checkbox mt-0.5 w-5 h-5 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                            <div>
+                                <span class="block font-bold text-slate-900 text-sm">Scan QR / Check code to allow entry</span>
+                                <span class="block text-xs text-slate-600 mt-0.5">Verify pass is valid and hasn't already been used</span>
+                            </div>
+                        </label>
+
+                        <label class="guard-task-label flex items-start gap-3.5 p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50/40 cursor-pointer transition-all">
+                            <input type="checkbox" value="See live count: Total Spaces, Passes Issued, Cars Inside & Remaining Spaces" checked class="guard-checkbox mt-0.5 w-5 h-5 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                            <div>
+                                <span class="block font-bold text-slate-900 text-sm">See live count: Total Spaces, Passes Issued, Cars Inside & Remaining Spaces</span>
+                                <span class="block text-xs text-slate-600 mt-0.5">Real-time numbers on phone/tablet so you never overfill</span>
+                            </div>
+                        </label>
+
+                        <label class="guard-task-label flex items-start gap-3.5 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-300 cursor-pointer transition-all">
+                            <input type="checkbox" value="Mark when a car exits (to free up space)" class="guard-checkbox mt-0.5 w-5 h-5 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                            <div>
+                                <span class="block font-bold text-slate-900 text-sm">Mark when a car exits (to free up space)</span>
+                                <span class="block text-xs text-slate-600 mt-0.5">Automatically adds +1 back to available spaces when a car leaves</span>
+                            </div>
+                        </label>
+
+                        <label class="guard-task-label flex items-start gap-3.5 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-300 cursor-pointer transition-all">
+                            <input type="checkbox" value="Allow walk-in / VIP cars at the gate without pre-booking" class="guard-checkbox mt-0.5 w-5 h-5 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                            <div>
+                                <span class="block font-bold text-slate-900 text-sm">Allow walk-in / VIP cars at the gate without pre-booking</span>
+                                <span class="block text-xs text-slate-600 mt-0.5">One-tap manual entry by the supervisor if extra space is free</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Number of Entry Gates -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 mb-2">
+                        How many entry gates will have security checking?
+                    </label>
+                    <div id="gatesGroup" class="grid grid-cols-3 gap-2.5">
+                        <button type="button" data-value="1 Gate" class="gate-btn py-3.5 px-3 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-brand-900 font-bold text-sm text-center transition-all">
+                            1 Gate
+                        </button>
+                        <button type="button" data-value="2 Gates" class="gate-btn py-3.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-slate-700 font-semibold text-sm text-center transition-all">
+                            2 Gates
+                        </button>
+                        <button type="button" data-value="3+ Gates" class="gate-btn py-3.5 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-400 text-slate-700 font-semibold text-sm text-center transition-all">
+                            3+ Gates
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Any Extra Notes -->
+            <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 font-extrabold text-sm flex items-center justify-center shrink-0">5</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Any Extra Notes <span class="text-slate-400 font-normal text-sm">(Optional)</span></h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Anything else we should know? e.g., parking fee, valet, driver sharing...</p>
+                    </div>
+                </div>
+
+                <textarea id="extraNotes" rows="3" placeholder="Write any special requests here..."
+                    class="w-full p-4 rounded-xl border border-slate-300 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-y"></textarea>
+            </section>
+
+        </form>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold truncate max-w-full" id="liveSummaryPill">
+                    Capacity: 100 cars • 1 Gate
+                </span>
+            </div>
+
+            <button type="button" id="submitWhatsAppBtn" class="inline-flex items-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl bg-whatsapp-500 hover:bg-whatsapp-600 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-md shadow-whatsapp-500/25 transition-all shrink-0">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Send to WhatsApp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Clean Message Preview & Fallback Modal -->
+    <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-whatsapp-500"></span>
+                    <h3 class="font-bold text-slate-900 text-base">Ready to Send on WhatsApp</h3>
+                </div>
+                <button type="button" id="closeModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Sending to <span class="font-bold text-slate-900">+91 9037150023</span>. If WhatsApp didn't open automatically, tap <strong class="text-slate-800">Open WhatsApp Again</strong> or copy the text below.
+                </p>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 max-h-64 overflow-y-auto">
+                    <pre id="formattedPreviewText" class="text-xs sm:text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <button type="button" id="copyTextBtn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm transition-colors">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span id="copyBtnText">Copy Text</span>
+                    </button>
+
+                    <a id="openWhatsAppAgainLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-extrabold text-sm shadow-sm transition-colors">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>Open WhatsApp Again</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Render Lucide icons
+        lucide.createIcons();
+
+        // Target WhatsApp Number
+        const TARGET_WHATSAPP_NUMBER = '919037150023';
+
+        // Form State with sensible defaults for easy tapping
+        const state = {
+            schedule: 'One-Day Event',
+            capacity: 100,
+            sameAsCapacity: true,
+            expectedPasses: 100,
+            zones: 'Single Parking Area',
+            slotMode: 'Specific Slot Number (e.g. Slot 15)',
+            deliveryMethods: new Set(['WhatsApp Message']),
+            codeType: 'QR Code (Scan with phone camera)',
+            bookingSource: 'Admin uploads/adds list',
+            gates: '1 Gate'
+        };
+
+        // DOM Elements
+        const clientNameInput = document.getElementById('clientName');
+        const eventNameInput = document.getElementById('eventName');
+        const clientPhoneInput = document.getElementById('clientPhone');
+        const totalCapacityInput = document.getElementById('totalCapacity');
+        const expectedPassesInput = document.getElementById('expectedPasses');
+        const sameAsCapBtn = document.getElementById('sameAsCapBtn');
+        const extraNotesInput = document.getElementById('extraNotes');
+        const liveSummaryPill = document.getElementById('liveSummaryPill');
+
+        const validationBanner = document.getElementById('validationBanner');
+        const validationMessage = document.getElementById('validationMessage');
+        const closeValidationBtn = document.getElementById('closeValidationBtn');
+
+        const submitWhatsAppBtn = document.getElementById('submitWhatsAppBtn');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+
+        const previewModal = document.getElementById('previewModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const formattedPreviewText = document.getElementById('formattedPreviewText');
+        const copyTextBtn = document.getElementById('copyTextBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const openWhatsAppAgainLink = document.getElementById('openWhatsAppAgainLink');
+
+        // Update Sticky Bottom Summary Pill
+        function updateSummaryPill() {
+            const cap = Number(totalCapacityInput.value) || 0;
+            liveSummaryPill.textContent = `Capacity: ${cap} cars • ${state.gates}`;
+        }
+
+        // Sync "Same as total capacity" state
+        function syncPassesField() {
+            const cap = Number(totalCapacityInput.value) || 0;
+            state.capacity = cap;
+            if (state.sameAsCapacity) {
+                expectedPassesInput.value = cap > 0 ? cap : '';
+                expectedPassesInput.disabled = true;
+                sameAsCapBtn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-700');
+                sameAsCapBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+            } else {
+                expectedPassesInput.disabled = false;
+                sameAsCapBtn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-700');
+                sameAsCapBtn.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+            }
+            updateSummaryPill();
+        }
+
+        // Capacity Input & Presets
+        totalCapacityInput.addEventListener('input', () => {
+            const val = Number(totalCapacityInput.value) || 0;
+            document.querySelectorAll('.cap-preset').forEach(btn => {
+                if (Number(btn.getAttribute('data-cap')) === val) {
+                    btn.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-700');
+                    btn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-700');
+                } else {
+                    btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-700');
+                    btn.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-700');
+                }
+            });
+            syncPassesField();
+        });
+
+        document.querySelectorAll('.cap-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cap = Number(btn.getAttribute('data-cap'));
+                totalCapacityInput.value = cap;
+                totalCapacityInput.dispatchEvent(new Event('input'));
+            });
+        });
+
+        sameAsCapBtn.addEventListener('click', () => {
+            state.sameAsCapacity = !state.sameAsCapacity;
+            syncPassesField();
+            if (!state.sameAsCapacity) {
+                expectedPassesInput.focus();
+            }
+        });
+
+        // Helper for single-select button groups
+        function bindSingleSelect(selector, stateKey, activeClasses, inactiveClasses) {
+            const buttons = document.querySelectorAll(selector);
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.getAttribute('data-value');
+                    state[stateKey] = val;
+                    buttons.forEach(b => {
+                        const isSelected = b === btn;
+                        activeClasses.forEach(cls => b.classList.toggle(cls, isSelected));
+                        inactiveClasses.forEach(cls => b.classList.toggle(cls, !isSelected));
+                    });
+                    if (stateKey === 'gates') {
+                        updateSummaryPill();
+                    }
+                });
+            });
+        }
+
+        bindSingleSelect('.schedule-btn', 'schedule',
+            ['border-brand-600', 'bg-brand-50/60', 'text-brand-800', 'font-bold'],
+            ['border-slate-200', 'bg-white', 'text-slate-700', 'font-semibold']
+        );
+
+        bindSingleSelect('.zone-btn', 'zones',
+            ['border-brand-600', 'bg-brand-50/60'],
+            ['border-slate-200', 'bg-white']
+        );
+
+        bindSingleSelect('.code-type-btn', 'codeType',
+            ['border-brand-600', 'bg-brand-50/60'],
+            ['border-slate-200', 'bg-white']
+        );
+
+        bindSingleSelect('.source-btn', 'bookingSource',
+            ['border-brand-600', 'bg-brand-50/60', 'text-brand-900', 'font-bold'],
+            ['border-slate-200', 'bg-white', 'text-slate-700', 'font-semibold']
+        );
+
+        bindSingleSelect('.gate-btn', 'gates',
+            ['border-brand-600', 'bg-brand-50/60', 'text-brand-900', 'font-bold'],
+            ['border-slate-200', 'bg-white', 'text-slate-700', 'font-semibold']
+        );
+
+        // Slot Mode Big Cards
+        const slotModeBtns = document.querySelectorAll('.slot-mode-btn');
+        slotModeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.slotMode = btn.getAttribute('data-value');
+                slotModeBtns.forEach(b => {
+                    const isSelected = b === btn;
+                    b.classList.toggle('border-brand-600', isSelected);
+                    b.classList.toggle('bg-brand-50/60', isSelected);
+                    b.classList.toggle('border-slate-200', !isSelected);
+                    b.classList.toggle('bg-white', !isSelected);
+
+                    const badge = b.querySelector('span');
+                    if (badge) {
+                        badge.classList.toggle('bg-brand-600', isSelected);
+                        badge.classList.toggle('text-white', isSelected);
+                        badge.classList.toggle('bg-slate-100', !isSelected);
+                        badge.classList.toggle('text-slate-700', !isSelected);
+                    }
+                });
+            });
+        });
+
+        // Multi-select Delivery Methods
+        document.querySelectorAll('.delivery-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.getAttribute('data-value');
+                if (state.deliveryMethods.has(val)) {
+                    if (state.deliveryMethods.size > 1) {
+                        state.deliveryMethods.delete(val);
+                        btn.classList.remove('border-brand-600', 'bg-brand-50/60', 'text-brand-900', 'font-bold');
+                        btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700', 'font-semibold');
+                    }
+                } else {
+                    state.deliveryMethods.add(val);
+                    btn.classList.add('border-brand-600', 'bg-brand-50/60', 'text-brand-900', 'font-bold');
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700', 'font-semibold');
+                }
+            });
+        });
+
+        // Guard Task Checkboxes Visual Highlight
+        document.querySelectorAll('.guard-checkbox').forEach(cb => {
+            cb.addEventListener('change', () => {
+                const label = cb.closest('.guard-task-label');
+                label.classList.toggle('border-brand-600', cb.checked);
+                label.classList.toggle('bg-brand-50/40', cb.checked);
+                label.classList.toggle('border-slate-200', !cb.checked);
+                label.classList.toggle('bg-white', !cb.checked);
+            });
+        });
+
+        // Validation Helpers
+        function showValidation(msg, focusEl) {
+            validationMessage.textContent = msg;
+            validationBanner.classList.remove('hidden');
+            validationBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (focusEl) focusEl.focus();
+        }
+
+        closeValidationBtn.addEventListener('click', () => {
+            validationBanner.classList.add('hidden');
+        });
+
+        // Format Plain English WhatsApp Message
+        function buildPlainEnglishMessage() {
+            const name = clientNameInput.value.trim();
+            const eventName = eventNameInput.value.trim();
+            const phone = clientPhoneInput.value.trim();
+            const cap = Number(totalCapacityInput.value) || 0;
+            const passes = state.sameAsCapacity
+                ? `${cap} passes (Same as total capacity)`
+                : `${expectedPassesInput.value || 'Not specified'} passes`;
+
+            const guardTasks = Array.from(document.querySelectorAll('.guard-checkbox:checked'))
+                .map(cb => `  • ${cb.value}`);
+
+            const notes = extraNotesInput.value.trim();
+
+            const lines = [
+                `*PARKING SYSTEM SETUP REQUEST*`,
+                `--------------------------------`,
+                `*1. Event / Venue Details*`,
+                `• Name: ${name}`,
+                eventName ? `• Event / Company: ${eventName}` : null,
+                phone ? `• Phone: ${phone}` : null,
+                `• Schedule: ${state.schedule}`,
+                ``,
+                `*2. Parking Capacity & Numbers*`,
+                `• Total Parking Capacity: ${cap} cars`,
+                `• Expected Passes Issued: ${passes}`,
+                `• Parking Zones: ${state.zones}`,
+                `• Parking Style: ${state.slotMode}`,
+                ``,
+                `*3. Pre-Booking & Entry Codes*`,
+                `• Send Pass Via: ${Array.from(state.deliveryMethods).join(', ')}`,
+                `• Entry Code Type: ${state.codeType}`,
+                `• Who Adds Car Details: ${state.bookingSource}`,
+                ``,
+                `*4. Gate Checking & Live Count*`,
+                `• Number of Entry Gates: ${state.gates}`,
+                guardTasks.length > 0 ? `• Guard Needs to Do:\n${guardTasks.join('\n')}` : null,
+                notes ? `\n*5. Extra Notes*\n${notes}` : null
+            ].filter(Boolean);
+
+            return lines.join('\n');
+        }
+
+        // Submit & Open WhatsApp
+        submitWhatsAppBtn.addEventListener('click', () => {
+            const nameVal = clientNameInput.value.trim();
+            if (!nameVal) {
+                showValidation('Please enter your Name in Section 1 before sending.', clientNameInput);
+                return;
+            }
+
+            validationBanner.classList.add('hidden');
+
+            const message = buildPlainEnglishMessage();
+            const whatsappUrl = `https://wa.me/${TARGET_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+            formattedPreviewText.textContent = message;
+            openWhatsAppAgainLink.href = whatsappUrl;
+            copyBtnText.textContent = 'Copy Text';
+            previewModal.classList.remove('hidden');
+
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // Modal Controls & Copy Fallback
+        closeModalBtn.addEventListener('click', () => {
+            previewModal.classList.add('hidden');
+        });
+
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) {
+                previewModal.classList.add('hidden');
+            }
+        });
+
+        copyTextBtn.addEventListener('click', () => {
+            const textToCopy = formattedPreviewText.textContent;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = textToCopy;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                copyBtnText.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copy Text';
+                }, 2000);
+            } catch (err) {
+                copyBtnText.textContent = 'Copy failed';
+            }
+            document.body.removeChild(tempArea);
+        });
+
+        // Reset Form
+        resetFormBtn.addEventListener('click', () => {
+            document.getElementById('parkingSetupForm').reset();
+            totalCapacityInput.value = 100;
+            state.sameAsCapacity = true;
+            syncPassesField();
+            validationBanner.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initial Sync
+        syncPassesField();
+    </script>
+</body>
+</html>
